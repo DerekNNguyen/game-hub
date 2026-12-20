@@ -1,0 +1,28 @@
+:root {
+  /* Palette */
+  --ink: #0c0b14;
+  --midnight: #14122a;
+  --slate: #24213d;
+  --line: #2f2b4c;
+  --bone: #ece8f2;
+  --mist: #a9a4c0;
+  --brass: #e0b04f;
+  --lagoon: #4fc3b5;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+
+  /* Shape and layout */
+  --radius-card: 20px;
+  --radius-media: 12px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+  --page-max: 1200px;
+  --gutter: clamp(18px, 4vw, 40px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}

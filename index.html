@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playroom: browser games</title>
+    <meta name="description" content="A growing collection of browser games. Choose a category, open a game, and jump straight in." />
+    <meta name="theme-color" content="#0C0B14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Playroom: browser games" />
+    <meta property="og:description" content="A growing collection of browser games. Choose a category, open a game, and jump straight in." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to games</a>
+    <header class="site-header" id="header"></header>
+    <main id="content" tabindex="-1">
+      <section class="hero" id="hero"></section>
+      <div class="view" id="view"></div>
+    </main>
+    <footer class="site-footer" id="footer"></footer>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+    <noscript>
+      <p style="padding: 24px; color: #ece8f2; font-family: system-ui, sans-serif">
+        This site needs JavaScript to list the games. Please enable it and reload.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

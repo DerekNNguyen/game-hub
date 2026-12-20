@@ -1,0 +1,25 @@
+{
+  "name": "game-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A central hub that organizes and launches a collection of separately hosted web games.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "validate": "node scripts/validate-games.mjs",
+    "test": "node --test",
+    "build": "npm run validate && vite build",
+    "start": "vite preview",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1"
+  }
+}

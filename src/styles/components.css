@@ -1,0 +1,510 @@
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 12px var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.brand__mark {
+  flex: none;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  color: var(--mist);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.nav__link:hover {
+  color: var(--bone);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav__link[aria-current='page'] {
+  color: var(--bone);
+}
+
+.nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent, var(--bone));
+}
+
+.nav__count {
+  min-width: 1.6em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mist);
+  font-size: 0.78rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero ---------- */
+
+.hero__inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 72px) var(--gutter) clamp(12px, 2vw, 20px);
+  transition: padding 0.3s var(--ease-out);
+}
+
+.hero__title {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero__lede {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--mist);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.6;
+}
+
+/* A category view is for browsing: keep the introduction short. */
+[data-view='category'] .hero__inner {
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: 8px;
+}
+
+[data-view='category'] .hero__title {
+  max-width: none;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+}
+
+[data-view='category'] .hero__lede {
+  display: none;
+}
+
+/* ---------- Sections ---------- */
+
+.view.is-entering {
+  animation: view-enter 0.35s var(--ease-out);
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.section {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 32px var(--gutter) 24px;
+}
+
+.section__head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* A short bar in the category's color sits on the divider. */
+.section__head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 72px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.section__desc {
+  max-width: 60ch;
+  margin-top: 8px;
+  color: var(--mist);
+}
+
+.section__count {
+  flex: none;
+  color: var(--mist);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grid and cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+
+.grid__item {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--slate) 70%, var(--midnight)), var(--midnight));
+  transition:
+    transform 0.35s var(--ease-out),
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+
+/* Pointer-following glow. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 26px 48px -26px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--midnight);
+}
+
+.card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(12, 11, 20, 0.5));
+  pointer-events: none;
+}
+
+.card__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.card:hover .card__img {
+  transform: scale(1.05);
+}
+
+/* Generated art, used when a game has no thumbnail or the image fails to load. */
+.card__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, hsl(var(--hue) 55% 30%), hsl(calc(var(--hue) + 40) 60% 12%));
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 800;
+}
+
+.card__media.is-broken .card__img {
+  display: none;
+}
+
+.card--soon .card__img {
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: var(--radius-badge);
+  background: var(--accent);
+  color: #14100a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.badge--soon {
+  background: var(--slate);
+  color: var(--bone);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 8px 8px;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--mist);
+  font-size: 0.97rem;
+  line-height: 1.55;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.card__footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* The whole card is clickable: the Play link stretches over it. */
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: #14100a;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    filter 0.2s,
+    box-shadow 0.3s;
+}
+
+.btn-play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.btn-play__icon {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover .btn-play {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.card:hover .btn-play__icon {
+  transform: translateX(3px);
+}
+
+.btn-play--disabled {
+  background: transparent;
+  color: var(--mist);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: default;
+}
+
+.card--soon:hover .btn-play--disabled {
+  filter: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.empty__text {
+  max-width: 52ch;
+  color: var(--mist);
+}
+
+.empty__link {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.empty__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 64px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 28px var(--gutter);
+  color: var(--mist);
+  font-size: 0.92rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .nav {
+    order: 3;
+    width: calc(100% + var(--gutter));
+    margin-right: calc(var(--gutter) * -1);
+    padding-right: var(--gutter);
+  }
+
+  .section__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .grid {
+    gap: 18px;
+  }
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:hover .card__img,
+  .card:hover .btn-play__icon,
+  .brand:hover .brand__mark {
+    transform: none;
+  }
+}

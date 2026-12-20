@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F1A4A"/>
+      <stop offset="1" stop-color="#0C0B14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#E0B04F" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E0B04F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="34" text-anchor="middle" dominant-baseline="central">
+    <!-- Row 1: 7+8=15 -->
+    <rect x="159" y="50" width="72" height="72" rx="10" fill="#2A2745"/><text x="195" y="87" fill="#A9A4C0">7</text>
+    <rect x="241" y="50" width="72" height="72" rx="10" fill="#2A2745"/><text x="277" y="87" fill="#A9A4C0">+</text>
+    <rect x="323" y="50" width="72" height="72" rx="10" fill="#2A2745"/><text x="359" y="87" fill="#A9A4C0">8</text>
+    <rect x="405" y="50" width="72" height="72" rx="10" fill="#E0B04F"/><text x="441" y="87" fill="#1A1405">=</text>
+    <rect x="487" y="50" width="72" height="72" rx="10" fill="#2A2745"/><text x="523" y="87" fill="#A9A4C0">1</text>
+    <rect x="569" y="50" width="72" height="72" rx="10" fill="#4FC3B5"/><text x="605" y="87" fill="#06201D">5</text>
+    <!-- Row 2: 9×6=54 -->
+    <rect x="159" y="132" width="72" height="72" rx="10" fill="#4FC3B5"/><text x="195" y="169" fill="#06201D">9</text>
+    <rect x="241" y="132" width="72" height="72" rx="10" fill="#E0B04F"/><text x="277" y="169" fill="#1A1405">×</text>
+    <rect x="323" y="132" width="72" height="72" rx="10" fill="#4FC3B5"/><text x="359" y="169" fill="#06201D">6</text>
+    <rect x="405" y="132" width="72" height="72" rx="10" fill="#E0B04F"/><text x="441" y="169" fill="#1A1405">=</text>
+    <rect x="487" y="132" width="72" height="72" rx="10" fill="#E0B04F"/><text x="523" y="169" fill="#1A1405">5</text>
+    <rect x="569" y="132" width="72" height="72" rx="10" fill="#E0B04F"/><text x="605" y="169" fill="#1A1405">4</text>
+    <!-- Row 3: 6×9=54 (solved) -->
+    <rect x="159" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="195" y="251" fill="#1A1405">6</text>
+    <rect x="241" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="277" y="251" fill="#1A1405">×</text>
+    <rect x="323" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="359" y="251" fill="#1A1405">9</text>
+    <rect x="405" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="441" y="251" fill="#1A1405">=</text>
+    <rect x="487" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="523" y="251" fill="#1A1405">5</text>
+    <rect x="569" y="214" width="72" height="72" rx="10" fill="#E0B04F"/><text x="605" y="251" fill="#1A1405">4</text>
+  </g>
+  <!-- Empty rows -->
+  <g fill="none" stroke="#2F2B4C" stroke-width="2">
+    <rect x="160" y="297" width="70" height="70" rx="9"/><rect x="242" y="297" width="70" height="70" rx="9"/><rect x="324" y="297" width="70" height="70" rx="9"/><rect x="406" y="297" width="70" height="70" rx="9"/><rect x="488" y="297" width="70" height="70" rx="9"/><rect x="570" y="297" width="70" height="70" rx="9"/>
+    <rect x="160" y="379" width="70" height="70" rx="9"/><rect x="242" y="379" width="70" height="70" rx="9"/><rect x="324" y="379" width="70" height="70" rx="9"/><rect x="406" y="379" width="70" height="70" rx="9"/><rect x="488" y="379" width="70" height="70" rx="9"/><rect x="570" y="379" width="70" height="70" rx="9"/>
+  </g>
+</svg>
